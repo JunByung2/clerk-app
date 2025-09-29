@@ -13,7 +13,7 @@ export default async function DashboardPage() {
   const user = await currentUser();
   return (
     <div>
-      <h1 className="text-2xl font-bold mb-5">Dashboard</h1>
+      <h1 className="text-2xl font-bold mb-5">Dashboard (Server-side)</h1>
       <p className="mb-5">Welcome to Dashboard.</p>
       <p className="mb-5">
         이 페이지는 로그인된 사용자의 개인정보를 표시합니다.

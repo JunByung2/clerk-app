@@ -30,9 +30,11 @@ export default function Header() {
             </SignedOut>
             <SignedIn>
               <Link
-                href="/dashboard"
+                href="/dashboard-s"
                 className="text-gray-300 hover:text-white mr-4"
-              ></Link>
+              >
+                Dashboard-S
+              </Link>
               <Link
                 href="/dashboard-c"
                 className="text-gray-300 hover:text-white mr-4"

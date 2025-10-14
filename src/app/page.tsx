@@ -1,20 +1,40 @@
-import { auth, currentUser } from "@clerk/nextjs/server";
-
-export default async function Page() {
-  const { isAuthenticated } = await auth();
-
-  if (!isAuthenticated) {
-    return <div>Sign in to view this Page</div>;
-  }
-
-  const user = await currentUser();
-  console.log(user);
-
+import Link from "next/link";
+export default function Home() {
   return (
-    <div>
-      <h1>welcom Home!</h1>
-      <p>hello 방가방가</p>
-      <p>반갑습니다, {user?.username}</p>
-    </div>
+    <>
+      <h1 className="text-2xl mb-4 font-bold">Welcome Home</h1>
+      <div className="mb-4 bg-gray-100 p-4 m-4 rounded-lg">
+        <Link
+          href="https://clerk.com/"
+          className="text-xl text-blue-700 font-bold"
+        >
+          clerk.com
+        </Link>
+        <p className="mb-2">
+          This is a demo of Clerk authentication. Clerk is more than a "sign-in
+          box." Integrate complete user management UIs and APIs, purpose-built
+          for React, Next.js, and the Modern Web.
+        </p>
+      </div>
+
+      <div className="mb-4 bg-gray-100 p-4 m-4 rounded-lg">
+        <Link
+          href="https://api.github.com/"
+          className="text-xl text-blue-700 font-bold"
+        >
+          api.github.com
+        </Link>
+        <p className="mb-2">Explore github repositories using Fetch API</p>
+      </div>
+      <div className="mb-4 bg-gray-100 p-4 m-4 rounded-lg">
+        <Link href="/api/courses" className="text-xl text-blue-700 font-bold">
+          Backend API
+        </Link>
+        <p className="mb-2">
+          Provide Backend API service that provide extensive courses information
+          in web development
+        </p>
+      </div>
+    </>
   );
 }
